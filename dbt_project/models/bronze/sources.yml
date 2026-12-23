@@ -1,0 +1,8 @@
+sources:
+  - name: raw
+    database: AIRBNB
+    schema: raw
+    tables:
+      - name: raw_listings
+      - name: raw_bookings
+      - name: raw_hosts
