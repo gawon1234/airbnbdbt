@@ -1,4 +1,4 @@
-{{ config(materialized='incremental', unique_id='HOST_ID' ) }}
+{{ config(materialized='incremental', unique_key='HOST_ID' ) }}
 
 SELECT 
     HOST_ID,
@@ -15,3 +15,7 @@ SELECT
     CREATED_AT AS CREATED_AT
 FROM 
     {{ ref('bronze_hosts') }}
+
+{% if is_incremental() %}
+WHERE CREATED_AT >= DATEADD(day, -7, (SELECT MAX(CREATED_AT) FROM {{ this }}))
+{% endif %}

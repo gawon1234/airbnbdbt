@@ -1,0 +1,4 @@
+SELECT BOOKING_ID, COUNT(*)
+FROM {{ ref('bronze_bookings') }}
+GROUP BY BOOKING_ID
+HAVING COUNT(*) > 1;

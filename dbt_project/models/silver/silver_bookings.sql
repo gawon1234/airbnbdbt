@@ -1,7 +1,7 @@
 {{
     config(
         materialized='incremental',
-        id='BOOKING_ID'
+        unique_key='BOOKING_ID'
     )
 }}
 
@@ -17,4 +17,7 @@ SELECT
 FROM 
     {{ ref('bronze_bookings') }}
 
-    
+
+{% if is_incremental() %}
+WHERE CREATED_AT >= DATEADD(day, -7, (SELECT MAX(CREATED_AT) FROM {{ this }}))
+{% endif %}
